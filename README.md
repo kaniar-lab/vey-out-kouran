@@ -59,4 +59,8 @@ Commission de régulation de l'énergie (CRE), EDF Réunion et Hello Watt.
 - Essais sur PC portable
 - Version Tauri et React
 
-Police Barlow sous licence OFL, voir `polices/LICENCE-OFL.txt`.
+## Licence
+
+Code sous licence [GPL v3](LICENSE) : tu peux l'utiliser, le modifier et le partager, à condition de garder cette licence et de publier le code des versions que tu distribues.
+
+Le zourit (dossier `logo/`, fichiers `logo*.png`) est le logo de kaniar-lab : il est réservé et n'est pas couvert par cette licence. Police Barlow sous licence OFL, voir `polices/LICENCE-OFL.txt`.
