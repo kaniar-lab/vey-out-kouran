@@ -1,5 +1,5 @@
 import sys,os,time,tempfile,sqlite3
-if hasattr(time,'tzset'):os.environ['TZ']='Europe/Paris';time.tzset()  # sous Windows : régler le PC sur l'heure de Paris
+if hasattr(time,'tzset'):os.environ['TZ']='Europe/Paris';time.tzset()
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));sys.dont_write_bytecode=True
 import coeur as c
 from datetime import datetime,date
@@ -21,7 +21,8 @@ for bad in ({'prix_base':'x'},{'prix_base':-1},{'prix_base':float('nan')},{'tari
     try: s.changer_reglages(bad); assert 0,bad
     except ValueError: pass
 # heure d'ete : 23 et 25 barres
-assert len(s.periode('jour',0,date(2026,3,29))['barres'])==23 and len(s.periode('jour',0,date(2026,10,25))['barres'])==25
+paris=time.localtime(ts(2026,1,1)).tm_gmtoff==3600 and time.localtime(ts(2026,7,1)).tm_gmtoff==7200  # changement d'heure : seulement a l'heure de Paris
+assert not paris or len(s.periode('jour',0,date(2026,3,29))['barres'])==23 and len(s.periode('jour',0,date(2026,10,25))['barres'])==25
 # purge : totaux intacts
 s,_=neuf(); s.ajouter(ts(2026,1,1,1),ts(2026,1,1,2),0,[100]*4); a=s.periode('annee',0,date(2026,12,1))['cout']; s.entretien(ts(2026,12,1)); assert s.db.execute('select count(*) from heure').fetchone()[0]==0
 assert near(a,s.periode('annee',0,date(2026,12,1))['cout']) and s.periode('jour',0,date(2026,1,1))['detail_expire']
