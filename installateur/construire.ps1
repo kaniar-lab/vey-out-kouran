@@ -15,9 +15,9 @@ foreach ($f in 'pythonw.exe', 'python.exe') {
 $pth = Get-ChildItem "$paquet\python\python*._pth"
 Set-Content $pth.FullName (@("$($pth.BaseName).zip", '.', '..\app') -join "`r`n") -Encoding ascii
 
-foreach ($f in 'VeyOutKouran.pyw', 'coeur.py', 'serveur.py', 'tarifs.py', 'windows.py', 'tableau.html', 'tarifs-initiaux.json', 'eclair-euro.ico', 'LISEZMOI.txt') { Copy-Item "$racine\$f" "$paquet\app" }
+foreach ($f in 'VeyOutKouran.pyw', 'coeur.py', 'serveur.py', 'tarifs.py', 'windows.py', 'tableau.html', 'tarifs-initiaux.json', 'eclair-euro.ico', 'LISEZMOI.txt', 'LICENSE') { Copy-Item "$racine\$f" "$paquet\app" }
 New-Item -ItemType Directory "$paquet\app\logo" | Out-Null
-Copy-Item "$racine\logo\logo-ecran.png" "$paquet\app\logo"
+Copy-Item "$racine\logo\logo-ecran.png", "$racine\logo\logo-ecran-nuit.png" "$paquet\app\logo"
 Copy-Item "$racine\polices" "$paquet\app\polices" -Recurse
 
 $version = [regex]::Match((Get-Content "$racine\coeur.py" -Raw -Encoding UTF8), 'VERSION = "([\d.]+)"').Groups[1].Value

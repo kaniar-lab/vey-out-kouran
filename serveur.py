@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlparse
 from coeur import VERSION
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-LOGOS = {"/logo-ecran.png"}
+LOGOS = {"/logo-ecran.png", "/logo-ecran-nuit.png"}
 POLICES = {"/polices/" + f: f for f in os.listdir(os.path.join(ICI, "polices")) if f.endswith(".woff2")}
 
 
@@ -41,7 +41,10 @@ def demarrer(stock, suivi, quitter, demarrage, catalogue, machine=None, ports=ra
             q = {k: v[0] for k, v in parse_qs(u.query).items()}
             if u.path == "/":
                 with open(os.path.join(ICI, "tableau.html"), "rb") as f:
-                    self.repondre(200, f.read(), "text/html")
+                    page = f.read()
+                if stock.reglages["sombre"]:  # dès le premier affichage, sans éclair blanc
+                    page = page.replace(b'<html lang="fr">', b'<html lang="fr" data-sombre>', 1)
+                self.repondre(200, page, "text/html")
             elif u.path == "/favicon.ico":
                 with open(os.path.join(ICI, "eclair-euro.ico"), "rb") as f:
                     self.repondre(200, f.read(), "image/x-icon")

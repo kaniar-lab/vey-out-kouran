@@ -54,3 +54,6 @@ s.changer_reglages({'type_pc':'fixe','cpu':'AMD Ryzen 7 5700X 8-Core Processor',
 s.fermer(); s=c.Stock(d+'/a'); assert not s.nouveau and s.reglages['pret'] and s.reglages['cpu_max']==76
 s,d=neuf(); s.ajouter(ts(2026,12,1,10),ts(2026,12,1,11),0,[1,0,0,0]); s.fermer(); s=c.Stock(d+'/a'); assert s.reglages['pret'] and not s.nouveau
 print('OK premier lancement')
+# apparence : memorisee, claire par defaut
+s,d=neuf(); assert s.reglages['sombre'] is False; s.changer_reglages({'sombre':True}); s.fermer(); assert c.Stock(d+'/a').reglages['sombre'] is True
+print('OK apparence')

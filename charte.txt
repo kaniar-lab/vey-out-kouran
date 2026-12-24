@@ -1,6 +1,6 @@
 ﻿CHARTE GRAPHIQUE RÉUNION
 Thème et composants fixes pour toutes nos créations
-Version 2, 24 décembre 2026. Première application : Véy out kouran
+Version 3, 24 décembre 2026. Première application : Véy out kouran
 
 
 1. L'IDÉE
@@ -18,13 +18,15 @@ Ce qu'il représente :
 Fichiers : Documents\VeyOutKouran\logo
   logo.png            logo détouré, fond transparent, grand format
   logo-ecran.png      même logo, 560 px, pour les écrans
+  logo-ecran-nuit.png même logo pour fond sombre : corps blanc ocré, yeux à l'encre
   logo-original.png   dessin d'origine sur fond blanc
   icone.svg, icone.png  icône de Véy out kouran seulement : éclair vert barré comme un €
 Règles
   - Logo entier à partir de 48 px. En dessous : cadrage serré sur la tête.
   - Autour du logo, un vide d'au moins un quart de sa hauteur.
-  - Fond clair uniquement. Sur fond sombre, il disparaît.
-  - Ne pas déformer, incliner, recolorer ni ombrer.
+  - Fond clair : logo à l'encre. Fond sombre : logo-ecran-nuit.png, jamais l'autre.
+  - La lave garde sa couleur dans les deux versions.
+  - Ne pas déformer, incliner, ombrer ni recolorer autrement.
   - Pas de fleur de lys dans les ornements (symbole lié à l'esclavage).
 Versions secondaires, même pose (Documents\VeyOutKouran\essais-logo) :
   LOGO-tete-penchee, GARDE-geometrique, GARDE-tribal-qui-s-efface,
@@ -47,6 +49,13 @@ Teintes tirées du blanc ocré et de l'encre :
   creux        #F0E8D5    survol
   ligne        #DDD2BC    filets
   gris         #645949    texte secondaire
+
+Mode sombre : au choix de l'utilisateur, clair par défaut. Mêmes rôles, l'encre et
+le blanc ocré s'échangent, le vert et le rouge s'éclaircissent pour rester lisibles.
+  fond         #211C17    papier       #2A231C    encre (texte)  #F0E6D2
+  courant      #8FB8AC    non, erreurs #E58F84    gris           #BCAE96
+  toit         #31281F    bois         #5A4836    creux          #352C24
+  ligne        #4A3F33    pointe neutre #8D7D66   compteur       #110E0B
 
 
 4. LA TYPOGRAPHIE
@@ -110,7 +119,7 @@ Phrases en minuscules, sans titres tout en capitales. Chiffres alignés à droit
 @font-face{font-family:Barlow;src:url(polices/barlow-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:"Barlow Condensed";src:url(polices/barlow-condensed-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:"Barlow Condensed";src:url(polices/barlow-condensed-latin-700-normal.woff2);font-weight:700}
-:root{color-scheme:light;--c1:#3a3129;--c2:#4f7068;--non:#a83f38;--fond:#f8f3e7;--papier:#fdfaf2;--toit:#ebdfc6;--bois:#e9d9b8;--creux:#f0e8d5;--ligne:#ddd2bc;--encre:var(--c1);--sur-toit:var(--c1);--gris:#645949;--courant:var(--c2);--sur-courant:#fdfaf2;--fort:var(--c1);--fort-texte:#963730;--compteur:var(--c1);--voile:#3a312999;--e:3px}
+:root{color-scheme:light;--c1:#3a3129;--c2:#4f7068;--non:#a83f38;--fond:#f8f3e7;--papier:#fdfaf2;--toit:#ebdfc6;--bois:#e9d9b8;--creux:#f0e8d5;--ligne:#ddd2bc;--encre:var(--c1);--sur-toit:var(--c1);--gris:#645949;--courant:var(--c2);--sur-courant:#fdfaf2;--fort:var(--c1);--fort-texte:#963730;--compteur:var(--c1);--voile:#3a312999;--bout-neutre:#a0937d;--bois-clair:#f8efdb;--poteau:#8f826c;--e:3px}
 *{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 Barlow,"Segoe UI",sans-serif}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--fort);outline-offset:2px}
 h1,h2,h3,.ch{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;margin:0}
@@ -139,7 +148,7 @@ main.lg{display:grid;grid-template-columns:minmax(0,1fr) 316px;column-gap:56px;p
 aside{padding-top:0}
 #watts{display:flex;align-items:flex-end;gap:3px;margin:12px 0 10px;background:var(--compteur);padding:9px;width:max-content}
 #watts i{font:700 54px/1 "Barlow Condensed";background:var(--papier);color:var(--encre);width:44px;padding:5px 0 7px;text-align:center}#watts i.z{color:var(--gris);opacity:.55}
-#watts b{color:#fff;font:600 28px/1 "Barlow Condensed";padding:0 6px 6px 8px}
+#watts b{color:#fdfaf2;font:600 28px/1 "Barlow Condensed";padding:0 6px 6px 8px}
 #courbe{width:100%;height:44px;margin:12px 0 2px;display:block}
 .li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--ligne)}
 .nb{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
@@ -167,7 +176,7 @@ td.j i,.barre i{min-width:5px;-webkit-mask:linear-gradient(#000 0 0) 0 0/calc(10
 .src .b{margin-left:-10px}
 .b.plein,.b.plein:hover{position:relative;isolation:isolate;background:none;padding:10px 26px}.b.plein::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--courant);-webkit-mask:var(--pave) 0 0/100% 100%;mask:var(--pave) 0 0/100% 100%}
 :root{--pg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 44' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M20 3L12 2.4 6 3 3 4.500 4 12 2 20 4.500 28 3 36 5 41 13 42 20 41Z'/%3E%3C/svg%3E");--pm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M0 3C30 1.500 60 4 100 2.600 140 1.500 170 4 200 3V41C160 42.800 120 40 90 41.500 50 42.800 20 40.500 0 41Z'/%3E%3C/svg%3E");--pd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 44' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M0 3L8 3.200 17 13 25 21 24.500 24 15 34 8 41.500 0 41Z'/%3E%3C/svg%3E");--pf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 44' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M0 3L9 2.500 16 3.500 18 10 16 19 18.500 27 17 35 18 41 10 42 0 41Z'/%3E%3C/svg%3E");--bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 44' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M30 8L14 8.300 3 10 15 11.200 6 13.500 17 14.800 0 18.500 13 20 4 23 16 24.200 2 28 15 29.400 7 32.200 17 33.600 10 36.200 30 36Z'/%3E%3C/svg%3E");--bm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M0 8C40 6.600 80 9 120 7.600 150 7 180 8.600 200 8V36C170 37.500 130 35 95 36.600 60 37.500 25 35 0 36Z'/%3E%3C/svg%3E");--bd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 44' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M0 8L5 7.800 3.500 .8C11 6 21 14 29.500 21.500 22 28.500 13 37 5 43.500L6.500 36 0 36Z'/%3E%3C/svg%3E");--t1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 30' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M2 1.500C5 .5 8 1.800 11 1L11.500 9 10.500 17 11.500 28C8 29.500 5 28 1.500 29L.8 20 1.800 11Z'/%3E%3C/svg%3E");--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='44'%3E%3Cg fill='none' stroke='%232a211a' stroke-opacity='.13'%3E%3Cpath d='M0 8C40 6 70 10 110 8S160 7 180 8M20 37C60 39 100 36 150 38M60 5.500C90 4.500 120 6.500 150 5'/%3E%3C/g%3E%3C/svg%3E")}
-.b,.b:hover,.b.plein,.b.plein:hover,#planche,header button,.pot .li{--l:var(--pg);--c:var(--pm);--r:var(--pd);--lw:20px;--rw:26px;--k:var(--bois);--bt:#a0937d;--z:34px;position:relative;isolation:isolate;border:0;background:none}
+.b,.b:hover,.b.plein,.b.plein:hover,#planche,header button,.pot .li{--l:var(--pg);--c:var(--pm);--r:var(--pd);--lw:20px;--rw:26px;--k:var(--bois);--bt:var(--bout-neutre);--z:34px;position:relative;isolation:isolate;border:0;background:none}
 .b::before,.b::after,.b.plein::before,.b.plein::after,#planche::before,#planche::after,header button::before,header button::after,.pot .li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#0000 calc(100% - var(--z)),var(--bt) calc(100% - var(--z) + 1px)),var(--grain) var(--k);-webkit-mask:var(--l) 0 0/var(--lw) 100% no-repeat,var(--c) calc(var(--lw) - 1px) 0/calc(100% - var(--lw) - var(--rw) + 2px) 100% no-repeat,var(--r) 100% 0/var(--rw) 100% no-repeat;mask:var(--l) 0 0/var(--lw) 100% no-repeat,var(--c) calc(var(--lw) - 1px) 0/calc(100% - var(--lw) - var(--rw) + 2px) 100% no-repeat,var(--r) 100% 0/var(--rw) 100% no-repeat}
 .b::after,.b.plein::after,#planche::after,header button::after{z-index:-2;transform:translateY(var(--e));filter:brightness(.66)}
 .b,.b:hover,.b.plein,.b.plein:hover,header button{min-height:44px;padding:6px 48px 7px 22px;font:600 19px/1.2 "Barlow Condensed",sans-serif}
@@ -175,14 +184,14 @@ td.j i,.barre i{min-width:5px;-webkit-mask:linear-gradient(#000 0 0) 0 0/calc(10
 .b:not(:disabled):hover::before,header button:hover::before{filter:brightness(.95)}.b:not(:disabled):active,header button:active{transform:translateY(max(0px,calc(var(--e) - 1px)))}.b:not(:disabled):active::after,header button:active::after{transform:translateY(min(1px,var(--e)))}
 :root[data-relief=marque]{--e:5px}:root[data-relief=plat]{--e:0px}
 :root[data-relief=marque] :is(.b,header button,#planche){filter:drop-shadow(0 5px 3px #3a312938)}
-header .lg{gap:16px}header button{--k:#f8efdb}header img{margin-right:0}
+header .lg{gap:16px}header button{--k:var(--bois-clair)}header img{margin-right:0}
 #genres{position:relative;gap:0}#genres button,#genres button[aria-pressed=true]{min-height:42px;padding:4px 32px 5px 18px;background:none;transition:color .2s}#planche{position:absolute!important;top:0;bottom:0;left:0;z-index:0!important;--bt:var(--c2);--z:26px;pointer-events:none}#planche.va{transition:transform .22s cubic-bezier(.2,.7,.3,1),width .22s cubic-bezier(.2,.7,.3,1)}#genres button{position:relative;z-index:1}.tete{min-height:48px}
 .src .b{margin-left:0}.fin{gap:16px;padding-bottom:6px}
-.compte h2{background:none;padding-bottom:0}.pot{position:relative;padding:20px 0 30px;margin-top:4px;display:grid;gap:9px}.pot::before{content:"";position:absolute;left:170px;top:0;bottom:0;width:20px;background:#8f826c;clip-path:polygon(0 8px,55% 0,100% 7px,96% 40%,100% 100%,4% 100%,0 60%)}
+.compte h2{background:none;padding-bottom:0}.pot{position:relative;padding:20px 0 30px;margin-top:4px;display:grid;gap:9px}.pot::before{content:"";position:absolute;left:170px;top:0;bottom:0;width:20px;background:var(--poteau);clip-path:polygon(0 8px,55% 0,100% 7px,96% 40%,100% 100%,4% 100%,0 60%)}
 .compte .pot .li{--z:-9px;min-height:48px;padding:5px 34px 6px 20px;align-items:center;font:600 19px/1.1 "Barlow Condensed",sans-serif;z-index:1}.pot .li::after{content:"";position:absolute;left:calc(178px - var(--dx,0px));top:calc(50% - 3px);width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
 .compte .pot .li:nth-child(2){margin-left:12px;margin-right:-6px;--dx:12px}.compte .pot .li:nth-child(3){margin-right:12px}.compte .pot .li:nth-child(4){--k:var(--c2);color:var(--papier)}
 td.j i,.barre i{height:14px;min-width:12px;background:var(--grain) var(--c2);-webkit-mask:linear-gradient(#000 0 0) 0 0/calc(100% - 9px) 100% no-repeat,var(--pd) 100% 0/min(10px,100%) 100% no-repeat;mask:linear-gradient(#000 0 0) 0 0/calc(100% - 9px) 100% no-repeat,var(--pd) 100% 0/min(10px,100%) 100% no-repeat}
-label.k{gap:14px}input[type=checkbox]{appearance:none;width:50px;height:26px;margin:0;background:linear-gradient(100deg,#0000 calc(100% - 20px),#a0937d calc(100% - 19px)),var(--bois);-webkit-mask:var(--pg) 0 0/12px 100% no-repeat,linear-gradient(#000 0 0) 11px 50%/calc(100% - 26px) 86% no-repeat,var(--pd) 100% 0/16px 100% no-repeat;mask:var(--pg) 0 0/12px 100% no-repeat,linear-gradient(#000 0 0) 11px 50%/calc(100% - 26px) 86% no-repeat,var(--pd) 100% 0/16px 100% no-repeat;transform:scaleX(-1);transition:transform .18s;cursor:pointer}input[type=checkbox]:checked{transform:none;background:var(--c2)}label.k:has(:focus-visible){outline:3px solid var(--c1);outline-offset:3px}
+label.k{gap:14px}input[type=checkbox]{appearance:none;width:50px;height:26px;margin:0;background:linear-gradient(100deg,#0000 calc(100% - 20px),var(--bout-neutre) calc(100% - 19px)),var(--bois);-webkit-mask:var(--pg) 0 0/12px 100% no-repeat,linear-gradient(#000 0 0) 11px 50%/calc(100% - 26px) 86% no-repeat,var(--pd) 100% 0/16px 100% no-repeat;mask:var(--pg) 0 0/12px 100% no-repeat,linear-gradient(#000 0 0) 11px 50%/calc(100% - 26px) 86% no-repeat,var(--pd) 100% 0/16px 100% no-repeat;transform:scaleX(-1);transition:transform .18s;cursor:pointer}input[type=checkbox]:checked{transform:none;background:var(--c2)}label.k:has(:focus-visible){outline:3px solid var(--c1);outline-offset:3px}
 @media(min-width:941px){#graphe{height:350px}}
 /* transitions : courtes, jamais sur le rafraîchissement automatique */
 td.j i,.barre i{transition:width .28s cubic-bezier(.2,.7,.3,1)}.b,header button{transition:transform .07s}
@@ -192,3 +201,7 @@ dialog,dialog::backdrop{opacity:0;transition:opacity .15s ease-out,display .15s 
 @media(max-width:560px){header button{min-height:40px;font-size:17px}#genres button,#genres button[aria-pressed=true]{padding:4px 27px 5px 11px;font-size:15px}#planche{--z:22px;--rw:20px}}@media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}}
 table{table-layout:fixed}th:first-child{width:30%}th.j{width:28%}@media(max-width:560px){th:first-child{width:36%}th:nth-child(4){width:24%}}
 #graphe .m{transform-box:fill-box;transform-origin:50% 100%}
+.compte .pot b.tot{font-size:17px}
+/* mode sombre : mêmes rôles, encre et blanc ocré échangés */
+:root[data-sombre]{color-scheme:dark;--c1:#f0e6d2;--c2:#8fb8ac;--non:#e58f84;--fond:#211c17;--papier:#2a231c;--toit:#31281f;--bois:#5a4836;--creux:#352c24;--ligne:#4a3f33;--gris:#bcae96;--sur-courant:#211c17;--fort-texte:#e58f84;--compteur:#110e0b;--voile:#0d0a08b3;--bout-neutre:#8d7d66;--bois-clair:#66533f;--poteau:#7a6a53;--trait:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath fill='%23f0e6d2' fill-rule='evenodd' d='M0 5.2C8 2.6 22 1.6 40 1.9 90 2.6 150 1.2 210 2.1 250 2.7 280 2.4 300 3.4 285 4.3 262 4.9 240 5.1 190 5.9 120 5.4 70 6.3 40 6.8 14 7.6 3 7.2 1 6.8 0 6 0 5.2ZM228 3.6C245 3.3 268 3.4 284 3.7 268 4.1 246 4.2 228 3.6Z'/%3E%3C/svg%3E");--trait-vif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath fill='%238fb8ac' fill-rule='evenodd' d='M0 5.2C8 2.6 22 1.6 40 1.9 90 2.6 150 1.2 210 2.1 250 2.7 280 2.4 300 3.4 285 4.3 262 4.9 240 5.1 190 5.9 120 5.4 70 6.3 40 6.8 14 7.6 3 7.2 1 6.8 0 6 0 5.2ZM228 3.6C245 3.3 268 3.4 284 3.7 268 4.1 246 4.2 228 3.6Z'/%3E%3C/svg%3E")}
+:root[data-sombre] img[src="/logo-ecran.png"]{content:url(logo/logo-ecran-nuit.png)}:root[data-sombre] :is(#watts i,.compte .pot .li:nth-child(4)){--papier:#211c17}:root[data-sombre] #watts i{background:#3b3127}
