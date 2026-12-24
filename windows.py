@@ -121,6 +121,23 @@ class Capteurs:
                 "nb_ecrans": max(1, u32.GetSystemMetrics(80))}
 
 
+class ETAT_ALIM(C.Structure):
+    _fields_ = [("secteur", C.c_ubyte), ("batterie", C.c_ubyte), ("pct", C.c_ubyte), ("sys", C.c_ubyte),
+                ("reste", W.DWORD), ("plein", W.DWORD)]
+
+
+def machine():
+    """Fixe ou portable, et nom du processeur : sert seulement à choisir les valeurs de départ."""
+    a = ETAT_ALIM()
+    portable = bool(k32.GetSystemPowerStatus(C.byref(a))) and not a.batterie & 128
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
+            cpu = winreg.QueryValueEx(k, "ProcessorNameString")[0].strip()
+    except OSError:
+        cpu = ""
+    return {"type_pc": "portable" if portable else "fixe", "cpu": cpu}
+
+
 class Demarrage:
     """Lancement avec Windows, pour cet utilisateur seulement."""
     CLE = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -186,7 +203,7 @@ class Icone:
         self.hwnd = u32.CreateWindowExW(0, NOM, NOM, 0, 0, 0, 0, 0, None, None, inst, None)
         if not self.hwnd:
             raise C.WinError(C.get_last_error())
-        ico = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icone.ico")
+        ico = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eclair-euro.ico")
         self.icone = ICONE(taille=C.sizeof(ICONE), hwnd=self.hwnd, id=1, flags=7, msg=0x8001,
                            icon=u32.LoadImageW(None, ico, 1, 0, 0, 0x10 | 0x40), bulle="Véy out kouran")
         s32.Shell_NotifyIconW(0, C.byref(self.icone))

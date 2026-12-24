@@ -7,7 +7,10 @@ COMPOSANTS = ["cpu", "gpu", "reste", "ecran"]
 JOURS_DETAIL_HORAIRE = 90
 PAS = 300  # découpage des longues durées, en secondes
 
+VERSION = "1.0.0"
+
 DEFAUTS = {
+    "pret": False,  # premier réglage fait
     "offre": "edf-bleu", "maj_auto": True,
     "tarif": "base", "prix_base": 0.2001, "prix_hp": 0.2142, "prix_hc": 0.1589,
     "plages_hc": "22:00-06:00",
@@ -21,6 +24,19 @@ BORNES = {
     "reste": (0, 500), "rendement": (50, 100), "ecran": (0, 500),
     "veille": (0, 100), "minutes_inactif": (1, 240), "correction": (30, 300),
 }
+
+
+def profil(type_pc, cpu=""):
+    """Valeurs de départ, en watts, selon le type de PC et le nom du processeur. Ordres de grandeur, réglables."""
+    if type_pc == "portable":
+        puissant = re.search(r"\d(H|HX|HS|HK)\b", cpu)
+        return {"cpu_repos": 4.0, "cpu_max": 60.0 if puissant else 25.0, "gpu_defaut": 2.0,
+                "reste": 6.0, "ecran": 6.0, "veille": 1.0}
+    if "5700X" in cpu:
+        maxi = 76.0
+    else:
+        maxi = 140.0 if re.search(r"\d(K|KF|KS|X|X3D|XT)\b", cpu) else 80.0
+    return {"cpu_repos": 24.0, "cpu_max": maxi, "gpu_defaut": 15.0, "reste": 25.0, "ecran": 25.0, "veille": 3.0}
 
 
 def lire_plages(texte):
@@ -39,6 +55,10 @@ def lire_plages(texte):
 
 def valider(recu, actuels):
     r = dict(actuels)
+    if recu.get("type_pc") in ("fixe", "portable"):
+        r.update(profil(recu["type_pc"], str(recu.get("cpu", ""))))
+    if "pret" in recu:
+        r["pret"] = bool(recu["pret"])
     for cle, (bas, haut) in BORNES.items():
         if cle in recu:
             try:
@@ -101,6 +121,9 @@ class Stock:
         for k, v in brut.items():
             if k in DEFAUTS:
                 self.reglages[k] = json.loads(v)
+        self.nouveau = not brut and not self.db.execute("SELECT 1 FROM jour LIMIT 1").fetchone()
+        if "pret" not in brut and not self.nouveau:
+            self.reglages["pret"] = True  # installation d'avant l'écran d'accueil
         self.entretien()
 
     def _ouvrir(self):

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Véy out kouran</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico?v=euro">
 <style>
 @font-face{font-family:Barlow;src:url(/polices/barlow-latin-400-normal.woff2);font-weight:400}
 @font-face{font-family:Barlow;src:url(/polices/barlow-latin-600-normal.woff2);font-weight:600}
@@ -88,6 +88,7 @@ dialog,dialog::backdrop{opacity:0;transition:opacity .15s ease-out,display .15s 
 @media(max-width:560px){header button{min-height:40px;font-size:17px}#genres button,#genres button[aria-pressed=true]{padding:4px 27px 5px 11px;font-size:15px}#planche{--z:22px;--rw:20px}}@media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}}
 table{table-layout:fixed}th:first-child{width:30%}th.j{width:28%}@media(max-width:560px){th:first-child{width:36%}th:nth-child(4){width:24%}}
 #graphe .m{transform-box:fill-box;transform-origin:50% 100%}
+.compte .pot b.tot{font-size:17px}
 </style></head><body>
 <svg hidden><defs>
 <symbol viewBox="0 0 24 24" id="utilisation"><rect x="3" y="4" width="18" height="12" /><path d="M8 20h8M12 16v4"/></symbol>
@@ -133,7 +134,15 @@ table{table-layout:fixed}th:first-child{width:30%}th.j{width:28%}@media(max-widt
 <label>Carte graphique, si non mesurable<input name="gpu_defaut" type="number"></label><label>Correction après mesure à la prise (%)<input name="correction" type="number"></label></fieldset>
 <fieldset><legend>Fonctionnement</legend><label>Inactif après (minutes)<input name="minutes_inactif" type="number"></label>
 <label class="k"><input type="checkbox" name="demarrage">Lancer le suivi au démarrage de Windows</label></fieldset>
-<p id="err" role="alert"></p><div class="fin"><button type="button" class="b" data-fermer>Annuler</button><button class="b plein">Enregistrer</button></div></form></dialog>
+<p id="err" role="alert"></p><p class="g p" id="version" style="margin:14px 0 0"></p><div class="fin"><button type="button" class="b" data-fermer>Annuler</button><button class="b plein">Enregistrer</button></div></form></dialog>
+<dialog id="dacc" style="max-width:520px"><form id="facc"><h2>Bienvenue</h2>
+<p class="g" style="margin:6px 0 0">Trois réponses suffisent pour estimer le coût de ce PC. Tout se change ensuite dans Réglages.</p>
+<fieldset><label class="t">Type de PC<select name="type_pc"><option value="fixe">PC fixe</option><option value="portable">PC portable</option></select></label>
+<label class="t">Fournisseur d'électricité<select name="offre"></select></label>
+<label class="t" id="lgpu">Carte graphique<select name="gpu_defaut"><option value="">Intégrée au processeur, ou je ne sais pas</option><option value="60">Carte séparée, usage courant</option><option value="150">Carte séparée, beaucoup de jeu</option></select></label>
+<p class="g p t" id="agpu">Sa puissance ne peut pas être mesurée sur ce PC : ce sera une valeur moyenne.</p>
+<label class="k"><input type="checkbox" name="demarrage" checked>Lancer le suivi au démarrage de Windows</label></fieldset>
+<p id="erracc" role="alert" style="color:var(--fort-texte);font-weight:600"></p><div class="fin"><button class="b plein">Commencer</button></div></form></dialog>
 <dialog id="dquit" style="max-width:440px"><form method="dialog"><h2>Quitter Véy out kouran ?</h2><p class="g">Le suivi s'arrête complètement jusqu'au prochain lancement. L'historique est conservé. Pour continuer à mesurer, ferme seulement cette fenêtre.</p>
 <div class="fin"><button class="b">Annuler</button><button type="button" class="b plein" id="ouiquit">Quitter</button></div></form></dialog>
 <div id="arret"><img src="/logo-ecran.png" alt="" width="260" height="260" style="justify-self:center"><h2>Véy out kouran est arrêté</h2><p class="g">Relance-le avec son raccourci sur le Bureau. L'historique est conservé.</p></div>
@@ -157,7 +166,7 @@ function titre(p){const o={day:"numeric",month:"long"};return p.genre=="jour"?ma
 // Haut de barre au pinceau : le point le plus haut reste exactement à la valeur.
 function poils(X,Y,l,h,i){const k=6,m=Math.min(4,h*.5),c=(i*5+2)%k;let d=`M${X} ${Y+h}V${Y+m*.6}`;for(let j=0;j<k;j++){const a=j==c?0:m*(.25+.75*Math.abs(Math.sin(i*7.3+j*4.1)));d+=`L${X+l*(j+.5)/k} ${Y+a}`}return d+`L${X+l} ${Y+m*.5}V${Y+h}Z`}
 function graphe(p){const G=$("graphe"),L=G.clientWidth,H=G.clientHeight,g=58,b=26,h=26,N=p.barres.length,max=Math.max(...p.barres.map(x=>x.cout));
- if(!max){G.innerHTML=`<div id="vide">${p.detail_expire?"Le détail heure par heure est conservé 90 jours.<br>Les totaux de cette journée restent disponibles.":"Aucune mesure sur cette période."}</div>`;return}
+ if(max<.0005){G.innerHTML=`<div id="vide">${max?"Le suivi vient de commencer.<br>Le graphique arrive dans quelques minutes.":p.detail_expire?"Le détail heure par heure est conservé 90 jours.<br>Les totaux de cette journée restent disponibles.":"Aucune mesure sur cette période."}</div>`;return}
  const e=10**Math.floor(Math.log10(max/3)),pas=[1,2,5,10].map(k=>k*e).find(k=>max/k<=4),haut=Math.ceil(max/pas-1e-9)*pas,D=Math.max(2,-Math.floor(Math.log10(pas)+1e-9)),
  y=v=>H-b-v/haut*(H-b-h),w=(L-g)/N,lb=Math.min(34,w*.72);let s="";
  for(let v=0;v<=haut+pas/2;v+=pas)s+=`<line x1="${g}" x2="${L}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ligne)"/><text x="${g-8}" y="${y(v)+4}" text-anchor="end">${n(v,D)} €</text>`;
@@ -179,7 +188,7 @@ function poser(glisse){const b=document.querySelector("#genres [aria-pressed=tru
 function lignes(e,cles,modele){if(e.children.length!=cles.length)e.innerHTML=cles.map(modele).join("");return[...e.children]}
 function montrer(d,glisse){anime=!!glisse;const p=P=d.periode,r=d.resume,t=d.tarif;
  ecrire($("pied"),`Prix du kWh utilisé : ${t.option=="base"?n(t.base,4)+" €":n(t.hp,4)+" € en heures pleines, "+n(t.hc,4)+" € en heures creuses"}. ${t.offre}. Abonnement non compris.`);
- ecrire($("t1"),eur(r.jour));ecrire($("t2"),eur(r.mois));for(const[i,v]of[["t3",r.fin_mois],["t4",r.an]]){ecrire($(i),v==null?"Dès demain":eur(v));$(i).title=v==null?"Il faut 24 heures de suivi pour estimer":""}
+ ecrire($("t1"),eur(r.jour));ecrire($("t2"),eur(r.mois));for(const[i,v]of[["t3",r.fin_mois],["t4",r.an]]){ecrire($(i),v==null?"Dès demain":eur(v));$(i).classList.toggle("tot",v==null);$(i).title=v==null?"Il faut 24 heures de suivi pour estimer":""}
  ecrire($("suivi"),r.jours_suivis<1?"Suivi en cours":`Estimation sur ${Math.min(30,Math.floor(r.jours_suivis))} jour${r.jours_suivis>=2?"s":""} de suivi`);
  document.querySelectorAll("#genres button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g==genre));poser(glisse===true);
  ecrire($("titre"),titre(p));$("prec").disabled=!p.avant;$("suiv").disabled=!p.apres;
@@ -195,14 +204,20 @@ function maj_tarif(remplir){const o=offre(),hp=F.tarif.value=="hphc";F.querySele
  o.reglemente?`Tarif réglementé en vigueur depuis le ${jr(o.effet,LONG)}. Il s'ajustera tout seul à chaque révision.`:"Prix proposé aux nouveaux clients. Si ton contrat est plus ancien, recopie le prix de ta facture ; il ne sera pas modifié automatiquement."}
 const LONG={day:"numeric",month:"long",year:"numeric"};
 function sources(){$("sources").innerHTML=Object.values(T.sources).map(s=>`<div>Source : <a href="${s.page}" target="_blank" rel="noopener">${s.nom}</a>${s.releve?", relevé le "+jr(s.releve,LONG):""}${s.erreur?`. ${esc(s.erreur)}`:""}</div>`).join("")}
+async function accueil(){let r;try{r=await api("/api/reglages")}catch{return}if(r.pret)return;T=await api("/api/tarifs");
+ const A=$("facc");A.offre.innerHTML=T.zones.map(z=>`<optgroup label="${z.nom}">${z.offres.map(o=>`<option value="${o.id}">${esc(o.nom)}</option>`).join("")}</optgroup>`).join("")+'<option value="perso">Autre offre, à saisir dans Réglages</option>';
+ A.offre.value=r.offre;A.type_pc.value=r.type_pc||"fixe";$("lgpu").hidden=$("agpu").hidden=r.gpu_mesure;$("dacc").showModal();
+ A.onsubmit=async e=>{e.preventDefault();const o={pret:true,type_pc:A.type_pc.value,offre:A.offre.value,demarrage:A.demarrage.checked},f=T.zones.flatMap(z=>z.offres).find(x=>x.id==o.offre);
+ if(f)o.prix_base=f.base;if(!r.gpu_mesure&&A.gpu_defaut.value)o.gpu_defaut=A.gpu_defaut.value;
+ try{await api("/api/reglages",o);$("dacc").close();charger()}catch(x){$("erracc").textContent=x.message}}}
 function lister(){const v=F.offre.value;$("offre").innerHTML=T.zones.map(z=>`<optgroup label="${z.nom}">${z.offres.map(o=>`<option value="${o.id}">${esc(o.nom)}</option>`).join("")}</optgroup>`).join("")+'<option value="perso">Autre offre, prix saisi à la main</option>';if(v)F.offre.value=v;sources()}
 $("majt").onclick=async e=>{const b=e.target;b.style.minWidth=b.offsetWidth+"px";b.disabled=true;b.textContent="Relevé en cours…";try{T=await api("/api/tarifs",{});const o=offre();lister();maj_tarif(!!o&&o.reglemente)}catch(x){$("err").textContent=x.message}b.disabled=false;b.textContent="Mettre à jour maintenant"};
 F.offre.onchange=F.tarif.onchange=()=>maj_tarif(true);for(const k of["prix_base","prix_hp","prix_hc"])F[k].oninput=()=>{const o=offre();if(o&&o[k.slice(5)]){F.offre.value="perso";maj_tarif()}};
 $("oreg").onclick=async()=>{T=await api("/api/tarifs");lister();
- const r=await api("/api/reglages");for(const c of F.elements)if(c.name)c.type=="checkbox"?c.checked=r[c.name]:c.value=r[c.name];if(!F.offre.value)F.offre.value="perso";maj_tarif();$("err").textContent="";$("dreg").showModal()};
+ const r=await api("/api/reglages");for(const c of F.elements)if(c.name)c.type=="checkbox"?c.checked=r[c.name]:c.value=r[c.name];if(!F.offre.value)F.offre.value="perso";maj_tarif();$("err").textContent="";$("version").textContent="Version "+r.version;$("dreg").showModal()};
 F.onsubmit=async e=>{e.preventDefault();const o={};for(const c of F.elements)if(c.name&&!c.closest("[hidden]"))o[c.name]=c.type=="checkbox"?c.checked:c.value;
  try{await api("/api/reglages",o);$("dreg").close();charger()}catch(x){$("err").textContent=x.message}};
 document.querySelector("[data-fermer]").onclick=()=>$("dreg").close();$("oquit").onclick=()=>$("dquit").showModal();$("ouiquit").onclick=async()=>{try{await api("/api/quitter",{})}catch{}fin()};
 addEventListener("resize",()=>{poser();P&&graphe(P)});document.fonts.ready.then(()=>poser());document.addEventListener("visibilitychange",()=>{if(!document.hidden){direct();charger()}});
-direct();charger("debut");setInterval(direct,5000);setInterval(()=>document.hidden||charger(),60000);
+direct();charger("debut");setTimeout(accueil,700);setInterval(direct,5000);setInterval(()=>document.hidden||charger(),60000);
 </script></body></html>

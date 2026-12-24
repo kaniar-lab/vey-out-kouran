@@ -3,12 +3,14 @@ import json, os, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
+from coeur import VERSION
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 LOGOS = {"/logo-ecran.png"}
 POLICES = {"/polices/" + f: f for f in os.listdir(os.path.join(ICI, "polices")) if f.endswith(".woff2")}
 
 
-def demarrer(stock, suivi, quitter, demarrage, catalogue, ports=range(47615, 47625)):
+def demarrer(stock, suivi, quitter, demarrage, catalogue, machine=None, ports=range(47615, 47625)):
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a): pass
 
@@ -29,7 +31,8 @@ def demarrer(stock, suivi, quitter, demarrage, catalogue, ports=range(47615, 476
             self.repondre(403, {"erreur": "Accès refusé."})
 
         def reglages(self):
-            return {**stock.reglages, "demarrage": demarrage.lire()}
+            return {**stock.reglages, "demarrage": demarrage.lire(), "version": VERSION, **(machine or {}),
+                    "gpu_mesure": bool(suivi.direct and suivi.direct["gpu_mesure"])}
 
         def do_GET(self):
             if not self.hote_ok():
@@ -40,7 +43,7 @@ def demarrer(stock, suivi, quitter, demarrage, catalogue, ports=range(47615, 476
                 with open(os.path.join(ICI, "tableau.html"), "rb") as f:
                     self.repondre(200, f.read(), "text/html")
             elif u.path == "/favicon.ico":
-                with open(os.path.join(ICI, "icone.ico"), "rb") as f:
+                with open(os.path.join(ICI, "eclair-euro.ico"), "rb") as f:
                     self.repondre(200, f.read(), "image/x-icon")
             elif u.path in LOGOS:
                 with open(os.path.join(ICI, "logo", u.path[1:]), "rb") as f:
@@ -83,6 +86,8 @@ def demarrer(stock, suivi, quitter, demarrage, catalogue, ports=range(47615, 476
                     recu = json.loads(self.rfile.read(min(10000, int(self.headers.get("Content-Length", 0)))))
                     if not isinstance(recu, dict):
                         raise ValueError("Réglages illisibles.")
+                    if "type_pc" in recu:
+                        recu["cpu"] = (machine or {}).get("cpu", "")
                     stock.changer_reglages(recu)
                     if "demarrage" in recu:
                         demarrage.ecrire(bool(recu["demarrage"]))

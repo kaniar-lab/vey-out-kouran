@@ -20,6 +20,9 @@ def main():
                                            backupCount=1, encoding="utf-8", delay=True))
     try:
         stock = coeur.Stock(DOSSIER, SECOURS)
+        machine = windows.machine()
+        if stock.nouveau:
+            stock.changer_reglages(machine)
         capteurs = windows.Capteurs()
         suivi = coeur.Suivi(stock, capteurs)
 
@@ -31,7 +34,7 @@ def main():
         catalogue.surveiller()
         icone = None
         s = serveur.demarrer(stock, suivi, lambda: icone.quitter(),
-                             windows.Demarrage(os.path.abspath(__file__)), catalogue)
+                             windows.Demarrage(os.path.abspath(__file__)), catalogue, machine)
         url = f"http://127.0.0.1:{s.server_port}/"
         icone = windows.Icone(capteurs, relever, stock.ecrire, url, journal)
         if "--discret" not in sys.argv:

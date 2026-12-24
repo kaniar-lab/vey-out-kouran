@@ -47,3 +47,10 @@ s,d=neuf()
 for i in range(3650):
   for e in range(5): s.attente[('jour',date.fromordinal(738000+i).isoformat(),e)]=[1.234567]*6
 s.ecrire(); print('10 ans Ko',os.path.getsize(s.chemin)//1024); print('OK')
+# premier lancement : profil applique une fois, historique existant jamais derange
+s,d=neuf(); assert s.nouveau and not s.reglages['pret']
+s.changer_reglages({'type_pc':'portable','cpu':'Intel(R) Core(TM) i5-1335U'}); assert s.reglages['cpu_max']==25 and not s.reglages['pret']
+s.changer_reglages({'type_pc':'fixe','cpu':'AMD Ryzen 7 5700X 8-Core Processor','pret':True,'gpu_defaut':'60'}); assert s.reglages['cpu_max']==76 and s.reglages['gpu_defaut']==60
+s.fermer(); s=c.Stock(d+'/a'); assert not s.nouveau and s.reglages['pret'] and s.reglages['cpu_max']==76
+s,d=neuf(); s.ajouter(ts(2026,12,1,10),ts(2026,12,1,11),0,[1,0,0,0]); s.fermer(); s=c.Stock(d+'/a'); assert s.reglages['pret'] and not s.nouveau
+print('OK premier lancement')

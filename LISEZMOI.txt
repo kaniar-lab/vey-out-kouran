@@ -1,6 +1,6 @@
 Véy out kouran : coût électrique estimé de ton PC, en euros.
 
-Lancer       raccourci Véy out kouran sur le Bureau (ou VeyOutKouran.pyw)
+Lancer       raccourci Véy out kouran sur le Bureau
 Ouvrir       clic sur l'icône près de l'horloge
 Quitter      bouton Quitter du tableau de bord, ou clic droit sur l'icône
 Démarrage    Réglages > Lancer le suivi au démarrage de Windows
@@ -10,5 +10,5 @@ Historique   %LOCALAPPDATA%\VeyOutKouran (copie de secours quotidienne dans %APP
 Prix         relevés chaque semaine sur des sources publiques, citées dans Réglages :
              CRE (tarif réglementé), EDF Réunion, Hello Watt (offres du marché).
 
-Désinstaller décocher le lancement au démarrage, quitter, puis supprimer ce dossier,
-             le raccourci et les deux dossiers VeyOutKouran ci-dessus.
+Désinstaller Paramètres de Windows > Applications > Véy out kouran.
+             Il te demande si tu veux garder ton historique.

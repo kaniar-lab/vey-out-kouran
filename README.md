@@ -14,19 +14,24 @@
 - Suivi en arrière-plan, sans droits d'administrateur ni pilote
 - Données gardées sur le PC. Le logiciel ne va en ligne que pour lire les tarifs
 
-## Lancer
+## Installer
 
-Il faut Windows 11 et Python 3 ; aucune bibliothèque à installer. Testé avec Python 3.15.
+1. Télécharge `Installer-VeyOutKouran-….exe` dans les [versions publiées](https://github.com/kaniar-lab/vey-out-kouran/releases/latest) et ouvre-le.
+2. Réponds aux trois questions du premier lancement : type de PC, fournisseur, carte graphique.
 
-```
-pythonw VeyOutKouran.pyw
-```
+Windows 10 (1809) ou plus récent, 64 bits. Rien d'autre à installer, pas besoin d'être administrateur. L'installateur n'est pas encore signé : si Windows affiche un avertissement, clique sur **Informations complémentaires**, puis **Exécuter quand même**.
 
-Le tableau de bord s'ouvre dans une fenêtre. L'icône près de l'horloge permet de le rouvrir ou de quitter.
+L'icône près de l'horloge ouvre le tableau de bord ou quitte le logiciel. Pour désinstaller : Paramètres de Windows, Applications.
+
+## Développer
+
+Avec Python 3 sur Windows, sans autre bibliothèque : `pythonw VeyOutKouran.pyw`
+
+L'installateur se construit avec Inno Setup 6 : `powershell -File installateur/construire.ps1`. À chaque envoi sur `main`, GitHub le construit puis l'essaie sur un Windows neuf ; une étiquette `v1.2.3` publie la version. Le numéro est dans `coeur.py`.
 
 ## Précision
 
-C'est une **estimation**. La carte graphique est mesurée si elle est NVIDIA. Le processeur est estimé d'après sa charge, le reste d'après des valeurs fixes, réglables dans Réglages. Les valeurs de départ viennent d'un seul PC de bureau : une prise wattmètre permet de les corriger.
+C'est une **estimation**. La carte graphique est mesurée si elle est NVIDIA. Le processeur est estimé d'après sa charge, le reste d'après des valeurs fixes, réglables dans Réglages. Pour les autres cartes graphiques, c'est une valeur moyenne. Les valeurs de départ sont des ordres de grandeur, choisis selon le type de PC et le processeur : une prise wattmètre permet de les corriger.
 
 ## Fichiers
 
@@ -39,6 +44,7 @@ C'est une **estimation**. La carte graphique est mesurée si elle est NVIDIA. Le
 | `serveur.py` | Serveur local, réservé à ce PC |
 | `tableau.html` | Interface |
 | `charte.txt` | Charte graphique |
+| `installateur/` | Construction et essai de l'installateur |
 
 Tests du calcul : `python tests/test_coeur.py`
 
@@ -48,7 +54,9 @@ Commission de régulation de l'énergie (CRE), EDF Réunion et Hello Watt.
 
 ## À venir
 
-- Version à distribuer (Tauri et React), signée
-- Cartes graphiques AMD et Intel, PC portables
+- Installateur signé
+- Mesure des cartes graphiques AMD et Intel
+- Essais sur PC portable
+- Version Tauri et React
 
 Police Barlow sous licence OFL, voir `polices/LICENCE-OFL.txt`.
