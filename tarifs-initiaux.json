@@ -1,0 +1,212 @@
+{
+ "cre": {
+  "offres": [
+   {
+    "id": "edf-bleu",
+    "nom": "EDF, Tarif Bleu réglementé (3 à 6 kVA)",
+    "reglemente": true,
+    "effet": "2026-08-01",
+    "base": 0.2001,
+    "hp": 0.2142,
+    "hc": 0.1589
+   },
+   {
+    "id": "edf-bleu-9",
+    "nom": "EDF, Tarif Bleu réglementé (9 kVA et plus)",
+    "reglemente": true,
+    "effet": "2026-08-01",
+    "base": 0.1985,
+    "hp": 0.2142,
+    "hc": 0.1589
+   }
+  ],
+  "ts": 1798118950.8509262,
+  "releve": "2026-12-24"
+ },
+ "reunion": {
+  "offres": [
+   {
+    "id": "edf-reunion",
+    "nom": "EDF Réunion, Tarif Bleu (3 à 6 kVA)",
+    "reglemente": true,
+    "effet": "2026-08-01",
+    "base": 0.1948,
+    "hp": 0.2076,
+    "hc": 0.1576
+   },
+   {
+    "id": "edf-reunion-9",
+    "nom": "EDF Réunion, Tarif Bleu (9 kVA et plus)",
+    "reglemente": true,
+    "effet": "2026-08-01",
+    "base": 0.1934,
+    "hp": 0.2076,
+    "hc": 0.1576
+   }
+  ],
+  "ts": 1798118950.8592622,
+  "releve": "2026-12-24"
+ },
+ "marche": {
+  "offres": [
+   {
+    "id": "alpiq-electricite-serenite",
+    "nom": "Alpiq, Électricité Sérénité",
+    "base": 0.1992
+   },
+   {
+    "id": "alpiq-electricite-stable",
+    "nom": "Alpiq, Électricité Stable",
+    "base": 0.1968
+   },
+   {
+    "id": "alterna-mon-electricite-du-coin",
+    "nom": "Alterna, Mon électricité du coin",
+    "base": 0.1968
+   },
+   {
+    "id": "alterna-mon-electricite-francaise-prix-fixe",
+    "nom": "Alterna, Mon électricité française - Prix Fixe",
+    "base": 0.1919
+   },
+   {
+    "id": "alterna-mon-electricite-francaise-prix-indexe",
+    "nom": "Alterna, Mon électricité française - Prix Indexé",
+    "base": 0.1919
+   },
+   {
+    "id": "edf-vert-electrique",
+    "nom": "EDF, Vert électrique",
+    "base": 0.2022
+   },
+   {
+    "id": "edf-vert-electrique-regional",
+    "nom": "EDF, Vert électrique régional",
+    "base": 0.2037
+   },
+   {
+    "id": "edf-zen-fixe",
+    "nom": "EDF, Zen Fixe",
+    "base": 0.2082,
+    "hp": 0.2231,
+    "hc": 0.165
+   },
+   {
+    "id": "ekwateur-electricite-100-verte",
+    "nom": "Ekwateur, Électricité 100 % verte",
+    "base": 0.2412
+   },
+   {
+    "id": "enercoop-offre-100-renouvelable",
+    "nom": "Enercoop, Offre 100 % renouvelable",
+    "base": 0.2541
+   },
+   {
+    "id": "engie-elec-reference-3-ans",
+    "nom": "Engie, Elec Référence 3 ans",
+    "base": 0.2518
+   },
+   {
+    "id": "gaz-de-bordeaux-novafixe-elec",
+    "nom": "Gaz de Bordeaux, NovaFixe Elec",
+    "base": 0.1952,
+    "hp": 0.2089,
+    "hc": 0.1552
+   },
+   {
+    "id": "gaz-de-bordeaux-novaflex-elec",
+    "nom": "Gaz de Bordeaux, NovaFlex Elec",
+    "base": 0.1984
+   },
+   {
+    "id": "ilek-enrfixe-elec",
+    "nom": "ilek, EnRFixe+ Elec",
+    "base": 0.2691
+   },
+   {
+    "id": "la-bellenergie-constance",
+    "nom": "La Bellenergie, Constance",
+    "base": 0.2001
+   },
+   {
+    "id": "la-bellenergie-garance",
+    "nom": "La Bellenergie, Garance",
+    "base": 0.2001
+   },
+   {
+    "id": "la-bellenergie-prudence",
+    "nom": "La Bellenergie, Prudence",
+    "base": 0.2001
+   },
+   {
+    "id": "mint-energie-classic-green",
+    "nom": "Mint Energie, Classic & Green",
+    "base": 0.2246
+   },
+   {
+    "id": "mint-energie-online-green",
+    "nom": "Mint Energie, Online & Green",
+    "base": 0.2164
+   },
+   {
+    "id": "mint-energie-smart-green",
+    "nom": "Mint Energie, Smart & Green",
+    "base": 0.2327
+   },
+   {
+    "id": "octopus-energy-octoeco-fixe",
+    "nom": "Octopus Energy, OctoEco Fixe",
+    "base": 0.2065
+   },
+   {
+    "id": "octopus-energy-octopeco-fixe",
+    "nom": "Octopus Energy, OctopEco Fixe",
+    "base": 0.2065
+   },
+   {
+    "id": "ohm-energie-classique-electricite",
+    "nom": "Ohm Energie, Classique électricité",
+    "base": 0.2001
+   },
+   {
+    "id": "plenitude-plenifix-elec-1-an",
+    "nom": "Plenitude, Plenifix Elec 1 an",
+    "base": 0.2066,
+    "hp": 0.2213,
+    "hc": 0.1638
+   },
+   {
+    "id": "primeo-energie-essentielle-verte",
+    "nom": "Primeo Energie, Essentielle Verte",
+    "base": 0.1919
+   },
+   {
+    "id": "totalenergies-electricite-verte-fixe-1-an",
+    "nom": "TotalEnergies, Électricité Verte Fixe 1 an",
+    "base": 0.2003
+   },
+   {
+    "id": "totalenergies-fixe-2-ans-electricite",
+    "nom": "TotalEnergies, Fixe 2 ans Électricité",
+    "base": 0.227
+   },
+   {
+    "id": "totalenergies-heures-eco-electricite",
+    "nom": "TotalEnergies, Heures Eco électricité",
+    "base": 0.2001
+   },
+   {
+    "id": "totalenergies-standard-fixe",
+    "nom": "TotalEnergies, Standard Fixe",
+    "base": 0.194
+   },
+   {
+    "id": "totalenergies-verte-fixe-1-an-electricite",
+    "nom": "TotalEnergies, Verte Fixe 1 an Électricité",
+    "base": 0.2003
+   }
+  ],
+  "ts": 1798118950.8684134,
+  "releve": "2026-12-24"
+ }
+}
