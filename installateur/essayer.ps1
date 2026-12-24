@@ -14,7 +14,7 @@ Verifier (@(Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -
 Lancer
 Verifier ((Actifs) -eq 1) 'logiciel lancé'
 Verifier ((Invoke-WebRequest -UseBasicParsing $u).StatusCode -eq 200) 'tableau de bord'
-foreach ($p in 'favicon.ico', 'logo-ecran.png', 'polices/barlow-latin-400-normal.woff2') { Verifier ((Invoke-WebRequest -UseBasicParsing ($u + $p)).StatusCode -eq 200) $p }
+foreach ($p in 'favicon.ico', 'logo-ecran.png', 'logo-ecran-nuit.png', 'polices/barlow-latin-400-normal.woff2') { Verifier ((Invoke-WebRequest -UseBasicParsing ($u + $p)).StatusCode -eq 200) $p }
 $r = Lire 'api/reglages'; Verifier (-not $r.pret) "accueil proposé ($($r.type_pc), $($r.cpu))"
 Verifier ((Lire 'api/direct').watts -gt 5) 'puissance estimée'
 Envoyer 'api/reglages' @{ pret = $true; type_pc = 'portable'; offre = 'edf-reunion'; demarrage = $true }

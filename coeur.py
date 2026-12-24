@@ -7,10 +7,11 @@ COMPOSANTS = ["cpu", "gpu", "reste", "ecran"]
 JOURS_DETAIL_HORAIRE = 90
 PAS = 300  # découpage des longues durées, en secondes
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 DEFAUTS = {
     "pret": False,  # premier réglage fait
+    "sombre": False,
     "offre": "edf-bleu", "maj_auto": True,
     "tarif": "base", "prix_base": 0.2001, "prix_hp": 0.2142, "prix_hc": 0.1589,
     "plages_hc": "22:00-06:00",
@@ -57,8 +58,9 @@ def valider(recu, actuels):
     r = dict(actuels)
     if recu.get("type_pc") in ("fixe", "portable"):
         r.update(profil(recu["type_pc"], str(recu.get("cpu", ""))))
-    if "pret" in recu:
-        r["pret"] = bool(recu["pret"])
+    for cle in ("pret", "sombre"):
+        if cle in recu:
+            r[cle] = bool(recu[cle])
     for cle, (bas, haut) in BORNES.items():
         if cle in recu:
             try:
