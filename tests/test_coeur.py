@@ -1,6 +1,5 @@
 import sys,os,time,tempfile,sqlite3
-os.environ['TZ']='Europe/Paris'
-if hasattr(time,'tzset'):time.tzset()
+if hasattr(time,'tzset'):os.environ['TZ']='Europe/Paris';time.tzset()  # sous Windows : régler le PC sur l'heure de Paris
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));sys.dont_write_bytecode=True
 import coeur as c
 from datetime import datetime,date
